@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="ta">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Studio Raavana | Get Your Quotation</title>
+  <meta name="description" content="Studio Raavana, Jaffna. Choose your event, crew and album, see the price instantly and download your quotation as a PDF.">
+  <meta name="theme-color" content="#faf8f4">
+  <meta property="og:title" content="Studio Raavana | Get Your Quotation">
+  <meta property="og:description" content="Wedding, birthday and puberty ceremony photography and cinematography. Instant quotation, PDF download.">
+  <meta property="og:type" content="website">
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="icon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js" defer></script>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="inapp" id="inapp">WhatsApp / Facebook / Instagram-க்குள் திறந்துள்ளீர்கள். PDF download வேலை செய்யாமல் போகலாம். மேலே உள்ள <b>⋮ / ...</b> தொட்டு <b>Open in Browser</b> தேர்ந்தெடுக்கவும்.</div>
+
+<header class="top">
+  <div class="mark">STUDIO RAAVANA</div>
+  <a class="call" href="tel:+94774200613">+94 77 4200 613</a>
+</header>
+
+<main class="wrap">
+
+  <section class="hero">
+    <p class="eyebrow">Bespoke Quotation</p>
+    <h1>Tell us about your day.<br><em>See the price instantly.</em></h1>
+  </section>
+
+  <section class="step">
+    <div class="step-h"><span>01</span><h2>Event</h2></div>
+    <div class="opts three" id="optEvent">
+      <button type="button" data-event="Wedding">Wedding</button>
+      <button type="button" data-event="Birthday">Birthday</button>
+      <button type="button" data-event="Puberty">Puberty</button>
+    </div>
+    <p class="err" id="errEvent">Please choose an event.</p>
+  </section>
+
+  <div id="flow" class="flow" hidden>
+
+    <section class="step">
+      <div class="step-h"><span>02</span><h2>Coverage</h2></div>
+      <div class="opts two" id="optCov">
+        <button type="button" data-cov="both" class="on">Photo + Video</button>
+        <button type="button" data-cov="photo">Photo only</button>
+      </div>
+    </section>
+
+    <section class="step">
+      <div class="step-h"><span>03</span><h2>Crew</h2></div>
+
+      <p class="group">Event day</p>
+      <div class="line"><div class="lb">Photographers</div>
+        <div class="stepper"><button type="button" data-step="mainPhoto" data-d="-1" aria-label="Less">−</button><span class="v" data-v="mainPhoto">2</span><button type="button" data-step="mainPhoto" data-d="1" aria-label="More">+</button></div></div>
+      <div class="line vid"><div class="lb">Cinematographers</div>
+        <div class="stepper"><button type="button" data-step="mainVideo" data-d="-1" aria-label="Less">−</button><span class="v" data-v="mainVideo">2</span><button type="button" data-step="mainVideo" data-d="1" aria-label="More">+</button></div></div>
+
+      <p class="group">Outdoor shoot <small>0 days = not included</small></p>
+      <div class="line"><div class="lb">Days</div>
+        <div class="stepper"><button type="button" data-step="days" data-d="-1" aria-label="Less">−</button><span class="v" data-v="days">1</span><button type="button" data-step="days" data-d="1" aria-label="More">+</button></div></div>
+      <div class="sub" id="subOut">
+        <div class="line"><div class="lb">Photographers</div>
+          <div class="stepper"><button type="button" data-step="outPhoto" data-d="-1" aria-label="Less">−</button><span class="v" data-v="outPhoto">1</span><button type="button" data-step="outPhoto" data-d="1" aria-label="More">+</button></div></div>
+        <div class="line vid"><div class="lb">Cinematographers</div>
+          <div class="stepper"><button type="button" data-step="outVideo" data-d="-1" aria-label="Less">−</button><span class="v" data-v="outVideo">1</span><button type="button" data-step="outVideo" data-d="1" aria-label="More">+</button></div></div>
+      </div>
+
+      <div id="wedBlock">
+        <p class="group">Additional functions</p>
+        <div class="line"><div class="lb">Mehandi / Sangeet</div>
+          <label class="sw"><input type="checkbox" id="chkMeh"><i></i></label></div>
+        <div class="sub" id="subMeh">
+          <div class="line"><div class="lb">Photographers</div>
+            <div class="stepper"><button type="button" data-step="mehPhoto" data-d="-1" aria-label="Less">−</button><span class="v" data-v="mehPhoto">1</span><button type="button" data-step="mehPhoto" data-d="1" aria-label="More">+</button></div></div>
+          <div class="line vid"><div class="lb">Cinematographers</div>
+            <div class="stepper"><button type="button" data-step="mehVideo" data-d="-1" aria-label="Less">−</button><span class="v" data-v="mehVideo">1</span><button type="button" data-step="mehVideo" data-d="1" aria-label="More">+</button></div></div>
+        </div>
+        <div class="line"><div class="lb">Other day reception</div>
+          <label class="sw"><input type="checkbox" id="chkRec"><i></i></label></div>
+        <div class="sub" id="subRec">
+          <div class="line"><div class="lb">Photographers</div>
+            <div class="stepper"><button type="button" data-step="recPhoto" data-d="-1" aria-label="Less">−</button><span class="v" data-v="recPhoto">2</span><button type="button" data-step="recPhoto" data-d="1" aria-label="More">+</button></div></div>
+          <div class="line vid"><div class="lb">Cinematographers</div>
+            <div class="stepper"><button type="button" data-step="recVideo" data-d="-1" aria-label="Less">−</button><span class="v" data-v="recVideo">2</span><button type="button" data-step="recVideo" data-d="1" aria-label="More">+</button></div></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="step">
+      <div class="step-h"><span>04</span><h2>Album</h2></div>
+      <div class="line"><div class="lb">Handcrafted storybook album</div>
+        <label class="sw"><input type="checkbox" id="chkAlbum" checked><i></i></label></div>
+      <div id="albumBody">
+        <p class="group">Size</p>
+        <div class="opts three" id="optSize">
+          <button type="button" data-size="12x18" id="size1218">12 × 18</button>
+          <button type="button" data-size="12x30" class="on">12 × 30</button>
+          <button type="button" data-size="16x24">16 × 24</button>
+        </div>
+        <div class="line" style="margin-top:6px"><div class="lb">Sheets <small>30 included · extra sheet Rs. 2,500 each</small></div>
+          <div class="stepper"><button type="button" data-step="sheets" data-d="-1" aria-label="Less">−</button><span class="v" data-v="sheets">30</span><button type="button" data-step="sheets" data-d="1" aria-label="More">+</button></div></div>
+      </div>
+    </section>
+
+    <section class="step">
+      <div class="step-h"><span>05</span><h2>Your details</h2></div>
+      <label class="field"><span>Customer name</span><input type="text" id="fName" placeholder="Full name" autocomplete="name"><em class="err">Required</em></label>
+      <label class="field"><span>Mobile number <small>numbers only</small></span><input type="tel" id="fPhone" inputmode="numeric" maxlength="12" placeholder="07XXXXXXXX" autocomplete="tel"><em class="err">Enter at least 10 digits</em></label>
+      <label class="field"><span>Event date</span><input type="date" id="fDate"><em class="err">Required</em></label>
+    </section>
+
+    <section class="summary">
+      <p class="eyebrow">Your selection</p>
+      <ul class="brk" id="brk"></ul>
+      <div class="tot"><span>Total</span><strong id="totalMain">Rs. 0</strong></div>
+      <div class="cta">
+        <button type="button" class="btn dark" id="pdfBtn">Download Quotation PDF</button>
+        <button type="button" class="btn line-btn" id="waBtn">Contact &amp; Book on WhatsApp</button>
+      </div>
+      <p class="fine">Seasonal discounts available. Ask us on WhatsApp.</p>
+
+      <details class="terms">
+        <summary>Payment plan &amp; terms</summary>
+        <ol>
+          <li><b>Hospitality &amp; outstation travel.</b> Client provides food and stay for the crew during outstation events. Travel expenses must be cleared within 7 days.</li>
+          <li><b>Payment milestones.</b> 40% advance on booking, 50% on the event day (total 90%), final 10% on delivery of master video and album.</li>
+          <li><b>Cancellation &amp; postponement.</b> The advance is non-refundable if the client cancels or postpones. Rescheduling is by mutual discussion and slot availability.</li>
+          <li><b>Media rights.</b> The studio may display curated images and films on its portfolio and social media.</li>
+        </ol>
+        <p class="tl-h">Delivery timeline</p>
+        <p class="tl">Soft copies: 1–2 weeks &nbsp;·&nbsp; Teaser &amp; reels: 3–4 weeks &nbsp;·&nbsp; Film &amp; album: 6–8 weeks</p>
+      </details>
+    </section>
+
+  </div>
+
+  <footer class="foot">Studio Raavana · Jaffna, Sri Lanka<br>Visual storyteller, beyond the lens</footer>
+</main>
+
+<div class="bar" id="bar" hidden>
+  <div><small>Estimated total</small><strong id="totalBar">Rs. 0</strong></div>
+  <button type="button" class="btn dark" id="barBtn">Download PDF</button>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
