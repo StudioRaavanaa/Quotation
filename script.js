@@ -3,7 +3,7 @@
   'use strict';
 
   var STUDIO = !!window.STUDIO_MODE;
-  var SHEET_URL = '';            // Apps Script Web App URL (deployment A, Anyone). Leave empty to test offline.
+  var SHEET_URL = 'https://script.google.com/macros/s/AKfycbyPiikydBrl6tea4_M4halTsa29mMz2GQwX3kqN6xxsUpDp7A2GYZRMBTcF1yjVBAwMmw/exec';            // Apps Script Web App URL (deployment A, Anyone). Leave empty to test offline.
   var WA = '94774200613';
   var PHONE_TEXT = '+94 77 4200 613';
 
