@@ -1,7 +1,5 @@
-
-var CACHE = 'raavana-v2';
-var CORE = ['./', 'index.html', 'style.css', 'script.js', 'manifest.json', 'icon.svg'];
-
+var CACHE = 'raavana-v4';
+var CORE = ['./', 'index.html', 'studio.html', 'style.css', 'script.js', 'manifest.json', 'icon.svg'];
 self.addEventListener('install', function (e) {
   e.waitUntil(caches.open(CACHE).then(function (c) { return c.addAll(CORE); }).then(function () { return self.skipWaiting(); }));
 });
@@ -14,10 +12,7 @@ self.addEventListener('fetch', function (e) {
   if (e.request.method !== 'GET') return;
   e.respondWith(
     fetch(e.request).then(function (res) {
-      if (res && (res.status === 200 || res.type === 'opaque')) {
-        var copy = res.clone();
-        caches.open(CACHE).then(function (c) { c.put(e.request, copy); });
-      }
+      if (res && res.status === 200 && res.type === 'basic') { var copy = res.clone(); caches.open(CACHE).then(function (c) { c.put(e.request, copy); }); }
       return res;
     }).catch(function () { return caches.match(e.request); })
   );

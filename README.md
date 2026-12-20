@@ -1,115 +1,63 @@
-# Studio Raavana - Quotation Website
+# STUDIO RAAVANA - Quotation v4
 
-A single-page quotation tool for Studio Raavana (Jaffna, Sri Lanka). Customers choose their event, crew and album, see the total price instantly, then download a PDF quotation or contact the studio on WhatsApp.
+பழைய layout அப்படியே; புதிய விதிகள், Studio mode, Telegram, quotation எண் சேர்க்கப்பட்டுள்ளன.
 
-Plain HTML, CSS and JavaScript. No framework, no build step, no server.
-
-## Features
-
-- Events: Wedding, Birthday, Puberty ceremony
-- Coverage: Photo + Video or Photo only
-- Crew control for the main event day, outdoor shoot, Mehandi / Sangeet and reception (photographers and cinematographers separately)
-- Album: size, number of sheets
-- Required fields: customer name, mobile number (digits only), event date
-- Only the final total is shown on the website and in the PDF (no per-item prices)
-- PDF is created in the browser (jsPDF), so it works on any phone or computer
-- Tamil customer names are supported in the PDF
-- "Contact & Book" opens WhatsApp with the full selection and total
-- Installable on a phone home screen (PWA) and loads fast on repeat visits
-- Optional: save every quotation request into a Google Sheet
-
-## Files
-
-| File | Purpose |
+## கோப்புகள்
+| கோப்பு | வேலை |
 |---|---|
-| `index.html` | Page structure |
-| `style.css` | Design |
-| `script.js` | Pricing, PDF, WhatsApp, validation |
-| `manifest.json` | Home screen app settings |
-| `sw.js` | Offline and repeat-visit caching |
-| `icon.svg` | App icon |
+| index.html, style.css, script.js | வாடிக்கையாளர் தளம் |
+| studio.html | Studio mode (PIN) - பிரதான page-ல் link வைக்க வேண்டாம் |
+| demo-costs.js | சோதனைக்கு மட்டும் (demo PIN 1234). Apps Script இணைத்தபின் நீக்கவும் |
+| apps-script/Code.gs | Google Sheet + Drive + Telegram backend |
+| sw.js, manifest.json, icon.svg | App வசதிகள் |
 
-Keep all six files in the same folder. The main page must be named `index.html`.
+## 1. GitHub
+பழைய repo-வில் இந்தக் கோப்புகளை upload செய்து பழையவற்றை மாற்றவும் (studio.html, demo-costs.js புதியவை).
 
-## Publish on GitHub Pages
+## 2. Google Sheet + Apps Script
+1. புதிய Google Sheet உருவாக்கு -> Extensions -> Apps Script.
+2. Code.gs-ன் உள்ளடக்கத்தை ஒட்டு.
+3. Project Settings -> Script properties -> சேர்:
+   - BOT_TOKEN (BotFather தந்தது)
+   - CHAT_ID (கீழே 3-ம் படி)
+   - STUDIO_PIN (உங்கள் PIN)
+   - WEBHOOK_SECRET (நீண்ட ரகசியச் சொல், எழுத்து+எண்)
+4. Run -> setup() (அனுமதி கேட்டால் Allow). Pricing, Quotes tabs உருவாகும்; Drive-ல் "Quotation PDFs" folder உருவாகும்.
+5. Deploy -> New deployment -> Web app -> Execute as: Me -> Who has access: Anyone -> Deploy.
+6. /exec URL-ஐ நகலெடு:
+   - script.js மேலே `var SHEET_URL = '';` -> அந்த URL.
+   - Script property WEBAPP_URL -> அதே URL.
+7. Code மாற்றும்போதெல்லாம் Deploy -> Manage deployments -> Edit -> New version.
 
-1. Create a new **public** repository.
-2. Upload all six files (Add file > Upload files) and commit.
-3. Open **Settings > Pages**.
-4. Under Branch choose `main` and folder `/ (root)`, then Save.
-5. After about a minute the site is live at `https://YOUR-USERNAME.github.io/REPOSITORY-NAME/`.
+## 3. Telegram
+1. @BotFather -> /newbot -> token கிடைக்கும் (BOT_TOKEN).
+2. உங்கள் bot-க்கு ஒரு செய்தி அனுப்பு (hi).
+3. Apps Script-ல் showChatId() இயக்கு -> Execution log-ல் "chat":{"id": ...} எண் = CHAT_ID.
+4. WEBAPP_URL, WEBHOOK_SECRET அமைத்தபின் setWebhook() இயக்கு.
+5. Bot-க்கு `QR-0001` அனுப்பினால் PDF வரும். `/find பெயர்`, `/last` உண்டு.
 
-To update the site later, upload the changed files again. If a phone still shows the old version, refresh once.
+## 4. Studio PIN
+- studio.html திறந்து PIN கொடு. PIN-ஐ Apps Script server சரிபார்க்கும்.
+- 5 தவறு -> 15 நிமிடம் பூட்டு.
+- SHEET_URL அமைத்தபின் studio.html-ல் `<script src="demo-costs.js"></script>` வரியையும், demo-costs.js கோப்பையும் நீக்கு.
 
-## Pricing
+## 5. விலைகள்
+- Sheet -> Pricing tab-ல் C நெடுவரிசை = உங்கள் செலவு விலைகள். இணையத்தளம் செலவை அல்ல, செலவு x margin விற்பனை விலையை மட்டுமே பெறும்.
+- script.js-ல் உள்ள எண்கள் Sheet இணைக்கும் வரை பயன்படும் உதாரண விற்பனை விலைகள்.
+- இந்த உதாரண விலைகளை நீங்களே உறுதிசெய்ய வேண்டும்: separate/outdoor day (10,000), add-ons, extra sheet (2,500), Signature frame (5,000).
+- Add-ons: Drone, Live stream (Wedding மட்டும்). விலை 0 என்றால் மறையும்.
+- Registration = Birthday விலைகள் (முழு நாள் crew, 12x18 album உட்பட).
 
-All prices are at the top of `script.js` in the `R` block.
+## 6. Cloudflare Web Analytics
+index.html `<head>`-ல் உள்ள comment இடத்தில் Cloudflare snippet-ஐ ஒட்டு.
 
-```js
-var R = {
-  photo: 15000,      // photographer, event day (per person)
-  video: 20000,      // videographer, event day (per person)
-  edit: 30000,       // video editing (once, when video is included)
-  xPhoto: 10000,     // outdoor photographer, per day
-  xVideo: 10000,     // outdoor videographer, per day
-  albumBase: { '12x18': 30000, '12x30': 40000, '16x24': 40000 }, // 30 sheets included
-  sheetEdit: 350,    // album editing per sheet (for the included sheets)
-  includedSheets: 30,
-  extraSheet: 2500,  // each sheet above 30, no profit added
-  margin: 1.5        // 1.5 = 50% profit
-};
-```
+## சோதனைப் பட்டியல்
+1. வாடிக்கையாளர் தளத்தில் quotation -> PDF -> Sheet வரி + Drive PDF + Telegram.
+2. studio.html -> PIN -> discount, custom item, எச்சரிக்கை.
+3. Telegram-ல் QR-0001 -> PDF.
+4. Chat clear செய்தபின் மீண்டும் QR-0001.
 
-How the total is calculated:
-
-```
-cost  = crew + outdoor + Mehandi + reception + album base + (30 x 350 editing)
-total = cost x margin  +  (extra sheets x 2500)
-```
-
-Extra sheets are added after the profit, so they are never multiplied by the margin.
-
-Example: Birthday, photo only, 1 photographer, no outdoor, 16x24 album, 30 sheets:
-`(15,000 + 40,000 + 10,500) x 1.5 = Rs. 98,250`. With 40 sheets: `98,250 + 10 x 2,500 = Rs. 123,250`.
-
-Note: the prices above are sample values. Replace them with the studio's real prices before going live.
-
-## Terms shown in the PDF
-
-Edit the `TERMS` list in `script.js` to change the wording.
-
-- Client provides food and stay for the crew at outstation events; travel expenses cleared within 7 days
-- 40% advance on booking, 50% on the event day (total 90%), final 10% on delivery
-- Advance is non-refundable if the client cancels or postpones
-- Studio may display curated work on its portfolio and social media
-
-## Contact details
-
-Change the WhatsApp number and phone text at the top of `script.js` (`WA` and `PHONE_TEXT`), and the studio name and address inside the PDF section of the same file.
-
-## Optional: save quotations to Google Sheet
-
-1. Create a Google Sheet, open Extensions > Apps Script and paste:
-
-```js
-function doPost(e) {
-  var d = JSON.parse(e.postData.contents);
-  var ss = SpreadsheetApp.getActiveSpreadsheet();
-  var sh = ss.getSheetByName('Quotations') || ss.insertSheet('Quotations');
-  if (sh.getLastRow() === 0) {
-    sh.appendRow(['Time','Action','Name','Mobile','Event','Event date','Coverage','Total']);
-  }
-  sh.appendRow([new Date(), d.action, d.name, "'" + d.phone, d.eventType, d.eventDate, d.coverage, d.total]);
-  return ContentService.createTextOutput('ok');
-}
-```
-
-2. Deploy > New deployment > Web app > Execute as: Me, Who has access: Anyone.
-3. Copy the Web App URL into `var SHEET_URL = '';` at the top of `script.js`.
-
-If `SHEET_URL` is empty, nothing is saved and the site works normally.
-
-## Browser notes
-
-- PDF download can fail inside WhatsApp, Facebook or Instagram in-app browsers. The page shows a notice asking the user to open it in Chrome or Safari.
-- The PDF library and fonts load from the internet (cdnjs and Google Fonts), so the first visit needs a connection.
+## அறிந்த வரம்புகள்
+- வாடிக்கையாளர் தளம் அனுப்பும் மொத்தத் தொகையை server மீண்டும் கணக்கிடுவதில்லை; Sheet பதிவு குறிப்புக்காக மட்டும்.
+- Server இல்லாதபோது PDF எண் QR-T-... என்று தற்காலிகமாக வரும்.
+- PDF English-ல்; பெயர் தமிழாக இருந்தால் படமாகச் சேரும்.
