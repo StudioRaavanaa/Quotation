@@ -3,7 +3,7 @@
   'use strict';
 
   var STUDIO = !!window.STUDIO_MODE;
-  var SHEET_URL = 'https://script.googleusercontent.com/macros/echo?user_content_key=AYwcFuq0BABYSqutRvb13_G66B6gN5TuHKL2-6p3Q0W6dD6t5BnyYy0Lca5Dqtn91UOXz3-yjeM5aAjtEr6Q7Qw74AKUaNT_K3nMbqdbXqfoslVuGsQHNgil3mUwIXAVSqoVlwDxIRkYRYK9onyBng1qLAHkUVJGdpT5i03ZJZe6SJWrSBPQSB5xcXavZMt8YlVqOTz1GQolAt_q5DMPdjtQgVXKeVn8JMNUbT5LOTVHv9mGtaDk44hB0JPAh9E37-0yrdKcmGhTDtSQK5Q6YNfPw0WNjtqejA&lib=MHkOqKfMUxwCrAAy-bxIkdxyQnFHozkuY';            // Apps Script Web App URL (deployment A, Anyone). Leave empty to test offline.
+    var SHEET_URL = 'https://script.google.com/macros/s/AKfycbyPiikydBrl6tea4_M4halTsa29mMz2GQwX3kqN6xxsUpDp7A2GYZRMBTcF1yjVBAwMmw/exec';            // Apps Script Web App URL (deployment A, Anyone). Leave empty to test offline.
   var WA = '94774200613';
   var PHONE_TEXT = '+94 77 4200 613';
 
