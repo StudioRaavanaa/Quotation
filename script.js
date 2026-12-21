@@ -3,7 +3,7 @@
   'use strict';
 
   var STUDIO = !!window.STUDIO_MODE;
-  var SHEET_URL = 'https://script.google.com/macros/s/AKfycbyPiikydBrl6tea4_M4halTsa29mMz2GQwX3kqN6xxsUpDp7A2GYZRMBTcF1yjVBAwMmw/exec';            // Apps Script Web App URL (deployment A, Anyone). Leave empty to test offline.
+  var SHEET_URL = '';            // Apps Script Web App URL (deployment A, Anyone). Leave empty to test offline.
   var WA = '94774200613';
   var PHONE_TEXT = '+94 77 4200 613';
 
@@ -205,6 +205,7 @@
   }
 
   function update() {
+    RID = null;
     var n = S.n, both = S.cov === 'both', ev = S.event, fn = hasFn();
     Object.keys(n).forEach(function (k) { $$('[data-v="' + k + '"]').forEach(function (el) { el.textContent = n[k]; }); });
     $$('.vid').forEach(function (el) { el.hidden = !both; });
@@ -362,16 +363,27 @@
       .then(function (j) { clearTimeout(tm); return j; })
       .catch(function () { clearTimeout(tm); return null; });
   }
+  var RID = null;
+  function newRid() { return Date.now().toString(36) + Math.random().toString(36).slice(2, 8); }
   function issue(action) {
     var d = getData(action);
-    return post(d).then(function (r) {
-      if (r && r.ok && r.qno) { d.qno = r.qno; return d; }
-      if (r && r.error) { alert(r.error); }
+    if (!RID) RID = newRid();
+    d.rid = RID;
+    function offline() {
       d.qno = 'QR-T-' + Date.now().toString(36).toUpperCase();
       d.offline = true;
       if (SHEET_URL) { try { fetch(SHEET_URL, { method: 'POST', mode: 'no-cors', body: JSON.stringify(d), keepalive: true }).catch(function () {}); } catch (e) {} }
       return d;
-    });
+    }
+    function attempt(n) {
+      return post(d, 25000).then(function (r) {
+        if (r && r.ok && r.qno) { d.qno = r.qno; return d; }
+        if (r && r.error) { alert(r.error); return offline(); }
+        if (n < 2) return attempt(n + 1);
+        return offline();
+      });
+    }
+    return attempt(0);
   }
 
   // ---------- WhatsApp ----------
